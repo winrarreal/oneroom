@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OneRoom — 100+ Ähli AI Modeller</title>
+<meta name="description" content="Dünýä derejesinde tanalýan 100-den gowrak yapay intellekt modelini we guralyny bir ýerde kesbet." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    /* Surfaces */
+    --bg-0:#070608;
+    --bg-1:#0c0a10;
+    --bg-2:#110e16;
+    --ink:#f4eee2;
+    --ink-soft:#cfc6b6;
+    --muted:#8a8295;
+    --muted-2:#5e5868;
+
+    /* Metallic accents */
+    --gold:#d8b67a;
+    --gold-soft:#e8cfa3;
+    --gold-deep:#9a7a44;
+    --platinum:#e8e6e1;
+    --copper:#c97b4a;
+
+    /* Lines & glass */
+    --hairline:rgba(216,182,122,.14);
+    --hairline-strong:rgba(216,182,122,.28);
+    --glass:rgba(255,253,247,.04);
+    --glass-strong:rgba(255,253,247,.07);
+    --glass-border:rgba(255,253,247,.08);
+
+    /* Signature gradients */
+    --grad-gold:linear-gradient(135deg,#e8cfa3 0%,#d8b67a 40%,#9a7a44 100%);
+    --grad-aurora:linear-gradient(135deg,#d8b67a 0%,#e8e6e1 50%,#c97b4a 100%);
+    --grad-soft:linear-gradient(135deg,rgba(216,182,122,.12),rgba(232,230,225,.06));
+    --grad-glass:linear-gradient(180deg,rgba(255,253,247,.06),rgba(255,253,247,.02));
+
+    /* Shadows — layered, natural */
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 8px 24px -8px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3);
+    --shadow-lg:0 24px 60px -20px rgba(0,0,0,.7),0 8px 18px -8px rgba(0,0,0,.4);
+    --shadow-gold:0 18px 50px -18px rgba(216,182,122,.45),0 0 1px rgba(216,182,122,.4);
+
+    /* Motion */
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease-soft:cubic-bezier(.4,0,.2,1);
+  }
+
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter','SF Pro Text',system-ui,-apple-system,sans-serif;
+    background:var(--bg-0);
+    color:var(--ink);
+    font-weight:400;
+    font-feature-settings:"ss01","cv11","calt";
+    letter-spacing:-.005em;
+    line-height:1.6;
+    min-height:100vh;
+    overflow-x:hidden;
+    /* Ambient cinematic backdrop — multiple soft glows + film grain */
+    background-image:
+      radial-gradient(60% 40% at 18% 10%, rgba(216,182,122,.10), transparent 60%),
+      radial-gradient(50% 35% at 82% 8%, rgba(232,230,225,.06), transparent 65%),
+      radial-gradient(70% 50% at 50% 100%, rgba(201,123,74,.08), transparent 70%),
+      radial-gradient(100% 100% at 50% 50%, var(--bg-1), var(--bg-0) 70%);
+    background-attachment:fixed;
+    opacity:0;
+    animation:pageIn 1s var(--ease) forwards;
+  }
+  /* Subtle grain layer — adds tactile film quality */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.7'/></svg>");
+  }
+  @keyframes pageIn{to{opacity:1}}
+
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  ::selection{background:rgba(216,182,122,.3);color:var(--ink)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold-deep),var(--bg-1));border-radius:10px;border:2px solid var(--bg-0)}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--gold),var(--gold-deep))}
+
+  /* ============================================================
+     HEADER — frosted glass, hairline gold border on scroll
+     ============================================================ */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,rgba(7,6,8,.7),rgba(7,6,8,.4));
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid transparent;
+    transition:background .4s var(--ease-soft),border-color .4s var(--ease-soft);
+  }
+  header.scrolled{
+    background:linear-gradient(180deg,rgba(7,6,8,.92),rgba(7,6,8,.78));
+    backdrop-filter:blur(24px) saturate(180%);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    border-bottom-color:var(--hairline);
+    box-shadow:0 1px 0 rgba(216,182,122,.05),0 12px 30px -20px rgba(0,0,0,.5);
+  }
+  .nav{
+    max-width:1400px;margin:0 auto;
+    padding:18px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .logo{
+    width:46px;height:46px;border-radius:14px;
+    background:var(--grad-gold);
+    display:grid;place-items:center;
+    font-family:'Fraunces',serif;
+    font-weight:600;font-size:18px;color:#1a140a;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.4),
+      inset 0 -1px 0 rgba(0,0,0,.2),
+      0 8px 20px -6px rgba(216,182,122,.55),
+      0 0 0 1px rgba(216,182,122,.25);
+    flex-shrink:0;letter-spacing:-.02em;
+    position:relative;
+  }
+  .logo::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 50%);
+    pointer-events:none;
+  }
+  .brand-text{display:flex;flex-direction:column;min-width:0}
+  .brand-title{
+    font-family:'Fraunces',serif;
+    font-weight:500;font-size:20px;letter-spacing:-.015em;
+    color:var(--ink);
+  }
+  .brand-sub{
+    font-size:11px;color:var(--muted);font-weight:500;
+    text-transform:uppercase;letter-spacing:.18em;
+    margin-top:2px;
+  }
+
+  nav.menu{display:flex;align-items:center;gap:4px}
+  nav.menu a{
+    position:relative;
+    padding:10px 16px;border-radius:10px;
+    font-size:13.5px;font-weight:500;color:var(--ink-soft);
+    transition:color .3s var(--ease);
+    letter-spacing:.01em;
+  }
+  nav.menu a::after{
+    content:"";position:absolute;left:50%;bottom:6px;
+    width:0;height:1px;background:var(--grad-gold);
+    transform:translateX(-50%);
+    transition:width .35s var(--ease);
+  }
+  nav.menu a:hover{color:var(--ink)}
+  nav.menu a:hover::after{width:24px}
+
+  .hamburger{
+    display:none;width:46px;height:46px;border-radius:12px;
+    border:1px solid var(--hairline);
+    background:var(--glass);
+    align-items:center;justify-content:center;
+    transition:border-color .3s var(--ease),background .3s var(--ease);
+  }
+  .hamburger:hover{border-color:var(--hairline-strong);background:var(--glass-strong)}
+  .hamburger span{
+    width:18px;height:1.5px;background:var(--ink);position:relative;
+    transition:all .3s;
+  }
+  .hamburger span::before,.hamburger span::after{
+    content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);transition:all .3s;
+  }
+  .hamburger span::before{top:-6px}
+  .hamburger span::after{top:6px}
+
+  /* ============================================================
+     SIDEBAR
+     ============================================================ */
+  .sidebar{
+    position:fixed;top:0;left:0;height:100vh;height:100dvh;width:300px;max-width:82vw;
+    background:linear-gradient(180deg,#0d0b11 0%,#08070b 100%);
+    border-right:1px solid var(--hairline);
+    transform:translateX(-100%);transition:transform .45s var(--ease);
+    z-index:101;display:flex;flex-direction:column;padding:28px;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    box-shadow:30px 0 60px -20px rgba(0,0,0,.6);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+  .sidebar a{
+    padding:14px 16px;border-radius:12px;color:var(--ink-soft);font-weight:500;font-size:14px;
+    transition:color .25s var(--ease),background .25s var(--ease);
+    letter-spacing:.01em;
+  }
+  .sidebar a:hover{color:var(--ink);background:var(--glass)}
+  .close-btn{
+    width:38px;height:38px;border-radius:10px;border:1px solid var(--hairline);
+    background:var(--glass);
+    display:grid;place-items:center;font-size:16px;color:var(--ink-soft);
+    transition:all .25s var(--ease);
+  }
+  .close-btn:hover{border-color:var(--hairline-strong);color:var(--ink)}
+  .overlay{
+    position:fixed;inset:0;background:rgba(7,6,8,.65);
+    opacity:0;pointer-events:none;transition:opacity .4s var(--ease);z-index:100;
+    backdrop-filter:blur(6px) saturate(120%);
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{
+    max-width:1200px;margin:0 auto;
+    padding:96px 28px 48px;
+    text-align:center;
+    position:relative;z-index:2;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 18px;border-radius:999px;
+    background:var(--glass);
+    border:1px solid var(--hairline-strong);
+    backdrop-filter:blur(10px);
+    font-size:11px;font-weight:500;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:.18em;
+    margin-bottom:36px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 20px -10px rgba(0,0,0,.5);
+  }
+  .hero-badge .dot{
+    width:6px;height:6px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 4px rgba(216,182,122,.15),0 0 12px var(--gold);
+    animation:dotPulse 2.4s var(--ease) infinite;
+  }
+  @keyframes dotPulse{
+    0%,100%{box-shadow:0 0 0 4px rgba(216,182,122,.15),0 0 12px var(--gold)}
+    50%{box-shadow:0 0 0 7px rgba(216,182,122,.05),0 0 20px var(--gold)}
+  }
+
+  h1.hero-title{
+    font-family:'Fraunces',serif;
+    font-weight:400;font-style:normal;
+    font-size:clamp(40px,7vw,84px);
+    letter-spacing:-.035em;line-height:1;
+    color:var(--ink);
+    margin-bottom:24px;
+  }
+  h1.hero-title em{
+    font-style:italic;font-weight:300;
+    background:var(--grad-aurora);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    /* avoid clip artifacts on italic descenders */
+    padding-right:.05em;
+  }
+  .hero-sub{
+    color:var(--ink-soft);font-size:clamp(15px,1.5vw,17px);
+    max-width:600px;margin:0 auto 44px;font-weight:400;
+    line-height:1.65;
+  }
+
+  .hero-stats{
+    display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:44px;
+    border:1px solid var(--hairline);
+    border-radius:18px;
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    max-width:560px;margin-left:auto;margin-right:auto;
+    overflow:hidden;
+    box-shadow:var(--shadow-md),inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .stat{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:22px 28px;flex:1;min-width:140px;
+    border-right:1px solid var(--hairline);
+  }
+  .stat:last-child{border-right:none}
+  .stat-num{
+    font-family:'Fraunces',serif;
+    font-size:34px;font-weight:500;letter-spacing:-.02em;
+    background:var(--grad-gold);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;
+  }
+  .stat-label{
+    font-size:10.5px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.22em;font-weight:500;
+  }
+
+  /* ============================================================
+     SEARCH — premium glass with gold focus aura
+     ============================================================ */
+  .search-wrap{max-width:620px;margin:0 auto;position:relative}
+  .search-wrap svg{
+    position:absolute;left:22px;top:50%;transform:translateY(-50%);
+    width:18px;height:18px;color:var(--muted);pointer-events:none;
+    transition:color .3s var(--ease);
+  }
+  .search-wrap:focus-within svg{color:var(--gold)}
+  #search{
+    width:100%;padding:20px 22px 20px 54px;
+    background:var(--glass);
+    border:1px solid var(--hairline);
+    border-radius:16px;color:var(--ink);
+    font-size:15.5px;font-family:inherit;font-weight:400;
+    letter-spacing:.005em;
+    transition:border-color .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease);
+    outline:none;
+    backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--shadow-sm);
+  }
+  #search::placeholder{color:var(--muted)}
+  #search:focus{
+    border-color:var(--hairline-strong);
+    background:rgba(255,253,247,.06);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.06),
+      0 0 0 4px rgba(216,182,122,.10),
+      0 18px 40px -20px rgba(216,182,122,.35);
+  }
+
+  /* ============================================================
+     CATEGORY PILLS
+     ============================================================ */
+  .cat-bar{
+    max-width:1400px;margin:48px auto 0;
+    padding:0 28px;
+    position:relative;z-index:2;
+  }
+  .cat-scroll{
+    display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;
+    scrollbar-width:none;-ms-overflow-style:none;
+    /* edge fade */
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+  }
+  .cat-scroll::-webkit-scrollbar{display:none}
+  .cat-btn{
+    flex-shrink:0;padding:11px 20px;border-radius:999px;
+    background:var(--glass);
+    border:1px solid var(--hairline);
+    backdrop-filter:blur(10px);
+    color:var(--ink-soft);font-size:13px;font-weight:500;
+    letter-spacing:.02em;
+    transition:all .3s var(--ease);
+    min-height:42px;display:flex;align-items:center;gap:8px;
+  }
+  .cat-btn:hover{
+    color:var(--ink);
+    border-color:var(--hairline-strong);
+    background:var(--glass-strong);
+    transform:translateY(-1px);
+  }
+  .cat-btn.active{
+    background:var(--grad-gold);color:#1a140a;border-color:transparent;font-weight:600;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.4),
+      inset 0 -1px 0 rgba(0,0,0,.15),
+      0 8px 20px -6px rgba(216,182,122,.5);
+    transform:translateY(-1px);
+  }
+  .cat-btn .count{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;opacity:.7;font-weight:500;
+  }
+  .cat-btn.active .count{opacity:.7;color:#1a140a}
+
+  /* ============================================================
+     GRID + CARDS — luxury glass cards with gold hover
+     ============================================================ */
+  main{max-width:1400px;margin:0 auto;padding:36px 28px 96px;position:relative;z-index:2}
+  .grid{
+    display:grid;gap:20px;
+    grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  }
+  .card{
+    background:var(--grad-glass);
+    border:1px solid var(--glass-border);
+    border-radius:20px;padding:26px;
+    display:flex;flex-direction:column;gap:16px;
+    backdrop-filter:blur(14px) saturate(120%);
+    transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease);
+    opacity:0;transform:translateY(24px);
+    position:relative;overflow:hidden;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--shadow-sm);
+  }
+  .card.visible{opacity:1;transform:translateY(0)}
+  /* Gold hover glow + sheen */
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(120% 80% at 0% 0%,rgba(216,182,122,.10),transparent 55%);
+    opacity:0;transition:opacity .5s var(--ease);pointer-events:none;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,253,247,.06) 50%,transparent 70%);
+    transform:translateX(-100%);transition:transform .9s var(--ease);
+    pointer-events:none;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(216,182,122,.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.07),
+      0 30px 60px -28px rgba(0,0,0,.7),
+      0 0 0 1px rgba(216,182,122,.15),
+      var(--shadow-gold);
+  }
+  .card:hover::before{opacity:1}
+  .card:hover::after{transform:translateX(100%)}
+  .card>*{position:relative;z-index:1}
+
+  .card-head{display:flex;align-items:flex-start;gap:14px}
+  .card-icon{
+    width:52px;height:52px;border-radius:14px;
+    display:grid;place-items:center;
+    font-family:'Fraunces',serif;
+    font-weight:600;font-size:16px;color:#1a140a;
+    background:var(--grad-gold);
+    flex-shrink:0;
+    transition:filter .4s var(--ease),transform .4s var(--ease);
+    letter-spacing:-.02em;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.35),
+      inset 0 -1px 0 rgba(0,0,0,.18),
+      0 8px 18px -6px rgba(216,182,122,.45);
+    position:relative;
+  }
+  .card-icon::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 55%);
+    pointer-events:none;
+  }
+  .card:hover .card-icon{filter:brightness(1.08) saturate(1.15);transform:scale(1.04)}
+
+  .card-titles{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+  .card-name{
+    font-family:'Fraunces',serif;
+    font-size:18px;font-weight:500;letter-spacing:-.015em;color:var(--ink);
+  }
+  .badge{
+    display:inline-block;padding:3px 10px;border-radius:999px;
+    background:rgba(216,182,122,.10);color:var(--gold-soft);
+    font-size:10.5px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.14em;
+    align-self:flex-start;
+    border:1px solid rgba(216,182,122,.22);
+  }
+  .card-desc{
+    font-size:13.5px;color:var(--ink-soft);line-height:1.6;
+    flex:1;font-weight:400;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:14px;border-top:1px solid var(--hairline);
+    gap:12px;
+  }
+  .users{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:7px;font-weight:500;
+    letter-spacing:.02em;
+  }
+  .users svg{width:13px;height:13px;color:var(--gold-deep)}
+
+  .visit{
+    position:relative;overflow:hidden;
+    padding:9px 16px;border-radius:10px;
+    background:transparent;
+    border:1px solid var(--hairline-strong);
+    color:var(--ink);font-size:12px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.12em;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all .4s var(--ease);min-height:36px;
+  }
+  .visit::before{
+    content:"";position:absolute;inset:0;
+    background:var(--grad-gold);
+    transform:translateX(-101%);transition:transform .45s var(--ease);
+    z-index:0;
+  }
+  .visit span,.visit svg{position:relative;z-index:1;transition:color .35s var(--ease)}
+  .visit:hover{border-color:transparent;color:#1a140a;
+    box-shadow:0 10px 24px -10px rgba(216,182,122,.55)}
+  .visit:hover::before{transform:translateX(0)}
+  .visit svg{width:12px;height:12px}
+
+  /* Empty state */
+  .empty{
+    grid-column:1/-1;text-align:center;padding:96px 20px;
+    color:var(--muted);
+  }
+  .empty-icon{
+    width:88px;height:88px;margin:0 auto 24px;
+    border-radius:50%;
+    background:var(--glass);
+    border:1px solid var(--hairline-strong);
+    display:grid;place-items:center;
+    box-shadow:0 0 0 8px rgba(216,182,122,.04),0 20px 40px -16px rgba(0,0,0,.5);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 0 8px rgba(216,182,122,.04),0 20px 40px -16px rgba(0,0,0,.5)}
+    50%{transform:scale(1.05);box-shadow:0 0 0 14px rgba(216,182,122,.02),0 24px 50px -16px rgba(0,0,0,.6)}
+  }
+  .empty-icon svg{width:36px;height:36px;color:var(--gold)}
+  .empty h3{
+    font-family:'Fraunces',serif;
+    font-size:22px;color:var(--ink);font-weight:500;margin-bottom:8px;letter-spacing:-.015em;
+  }
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--hairline);
+    padding:36px 28px;color:var(--muted);font-size:12.5px;
+    background:linear-gradient(180deg,transparent,rgba(7,6,8,.6));
+    position:relative;z-index:2;
+  }
+  footer .foot-row{
+    max-width:1400px;margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    letter-spacing:.02em;
+  }
+  footer .pill{
+    padding:7px 14px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--hairline);
+    color:var(--ink-soft);font-weight:500;font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.16em;
+    backdrop-filter:blur(10px);
+  }
+  footer .pill span{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--gold-soft);margin-right:4px;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width:768px){
+    nav.menu{display:none}
+    .hamburger{display:flex}
+    .hero{padding:56px 20px 28px}
+    .hero-stats{flex-direction:row}
+    .stat{padding:18px 14px;min-width:0}
+    .stat-num{font-size:26px}
+    .stat-label{font-size:9.5px;letter-spacing:.18em}
+    main{padding:28px 16px 64px}
+    .cat-bar{padding:0 16px}
+    .nav{padding:14px 18px}
+    .grid{grid-template-columns:1fr;gap:16px}
+    .card{padding:22px}
+  }
+  @media (min-width:769px) and (max-width:1024px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:1025px) and (max-width:1400px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (min-width:1401px){
+    .grid{grid-template-columns:repeat(4,1fr)}
+  }
+
+  body.locked{overflow:hidden}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Mobil menýu">
+  <div class="sidebar-head">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">OR</div>
+      <div class="brand-text">
+        <span class="brand-title">OneRoom</span>
+      </div>
+    </div>
+    <button class="close-btn" id="closeSidebar" aria-label="Menýuny ýap">✕</button>
+  </div>
+  <nav style="display:flex;flex-direction:column;gap:4px">
+    <a href="#" data-close>Baş Sahypa</a>
+    <a href="#categories" data-close>Kategoriýalar</a>
+    <a href="#contact" data-close>Habarlaşmak</a>
+  </nav>
+</aside>
+
+<header id="header">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">OR</div>
+      <div class="brand-text">
+        <span class="brand-title">OneRoom</span>
+        <span class="brand-sub">Tehnologiýa | AI Täzelikler</span>
+      </div>
+    </div>
+    <nav class="menu" aria-label="Esasy menýu">
+      <a href="#">Baş Sahypa</a>
+      <a href="#categories">Kategoriýalar</a>
+      <a href="#contact">Habarlaşmak</a>
+    </nav>
+    <button class="hamburger" id="openSidebar" aria-label="Menýuny aç" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Yzygiderli täzelenýän kolleksiýa</div>
+  <h1 class="hero-title">Ähli AI Modeller<br><em>OneRoom</em></h1>
+  <p class="hero-sub">Söhbet, ýüz tanamak, ses, kodlama, wideo we başga-da köp zat — 100-den gowrak dünýä belli AI gurallaryny tapyp, deňeşdirip we baryp gör.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" id="totalCount">0</span><span class="stat-label">AI Guraly</span></div>
+    <div class="stat"><span class="stat-num" id="catCount">0</span><span class="stat-label">Kategoriýa</span></div>
+    <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Giriş</span></div>
+  </div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search" type="text" placeholder="AI gözle: ChatGPT, Midjourney, Suno…" aria-label="AI gözle" />
+  </div>
+</section>
+
+<div class="cat-bar" id="categories">
+  <div class="cat-scroll" id="catScroll" role="tablist"></div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer id="contact">
+  <div class="foot-row">
+    <div>© 2026 OneRoom — Dörediji Tehnologiýa | AI Täzelikler <a href="https://www.instagram.com/winrar.real?igsh=MXd2NzRmaGFhNnFucQ==">@winrar.real</a>.</div>
+    <div class="pill"><span id="footTotal">0</span> AI guraly sanalýar</div>
+  </div>
+</footer>
+
+<script>
+const AIs = [
+  // Tekst / Söhbetdeşlik
+  {n:"ChatGPT",c:"Tekst",d:"OpenAI-nyň dünýä derejesinde meşhur söhbetdeşlik yapay intellekti. Ýazmak, kodlamak, analiz we başgalar.",l:"https://chat.openai.com",u:"800M+"},
+  {n:"Claude",c:"Tekst",d:"Anthropic-nyň howpsuz we uzyn kontekstli yapay intellekt kömekçisi.",l:"https://claude.ai",u:"100M+"},
+  {n:"Gemini",c:"Tekst",d:"Google-nyň köp modal yapay intellekt modeli — tekst, surat we kod bilen işleýär.",l:"https://gemini.google.com",u:"400M+"},
+  {n:"Grok",c:"Tekst",d:"xAI tarapyndan işlenip düzülen, X platformasy bilen birleşdirilen AI söhbet guraly.",l:"https://grok.com",u:"50M+"},
+  {n:"Copilot",c:"Tekst",d:"Microsoft-nyň GPT esasly döredijilikli yapay intellekt kömekçisi.",l:"https://copilot.microsoft.com",u:"200M+"},
+  {n:"Llama",c:"Tekst",d:"Meta-nyň açyk çeşmeli uly dil modeli maşgalasy.",l:"https://llama.meta.com",u:"300M+"},
+  {n:"Mistral AI",c:"Tekst",d:"Ýewropa merkezli netijeli açyk çeşmeli dil modelleri.",l:"https://mistral.ai",u:"30M+"},
+  {n:"Perplexity AI",c:"Barlag",d:"Çeşme görkezýän AI esasly gözleg enjamy.",l:"https://perplexity.ai",u:"90M+"},
+  {n:"You.com",c:"Tekst",d:"Şahsylaşdyrylan AI gözleg we söhbet kömekçisi.",l:"https://you.com",u:"15M+"},
+  {n:"Pi",c:"Tekst",d:"Inflection AI-nyň empatik we tebiýy söhbetdeşlige gönükdirilen kömekçisi.",l:"https://pi.ai",u:"10M+"},
+  {n:"Character.AI",c:"Tekst",d:"Kärakterler bilen rol oýnamaga gönükdirilen söhbet platformasy.",l:"https://character.ai",u:"200M+"},
+  {n:"DeepSeek",c:"Tekst",d:"Ýokary öndürijilikli açyk çeşmeli pikir ýörediji model.",l:"https://deepseek.com",u:"80M+"},
+  {n:"Qwen",c:"Tekst",d:"Alibaba-nyň köp dilli we köp modal LLM maşgalasy.",l:"https://qwen.ai",u:"40M+"},
+  {n:"Kimi",c:"Tekst",d:"Moonshot AI-nyň uzyn kontekstli söhbet kömekçisi.",l:"https://kimi.moonshot.cn",u:"30M+"},
+  {n:"HuggingChat",c:"Tekst",d:"Hugging Face-nyň açyk çeşmeli modeller bilen işleýän söhbet interfeýsi.",l:"https://huggingface.co/chat",u:"5M+"},
+  {n:"Cohere",c:"Tekst",d:"Kärhana gönükdirilen dil modeli we API platformasy.",l:"https://cohere.com",u:"3M+"},
+  {n:"AI21 Studio",c:"Tekst",d:"Jurassic we Jamba dil modelleri üçin ösdüriji platformasy.",l:"https://ai21.com",u:"2M+"},
+  {n:"Poe",c:"Tekst",d:"Quora-nyň köp AI modeline giriş platformasy.",l:"https://poe.com",u:"40M+"},
+  {n:"NovelAI",c:"Tekst",d:"Döredijilikli ýazuwçylyga gönükdirilen AI hekaýa kömekçisi.",l:"https://novelai.net",u:"3M+"},
+  {n:"Replika",c:"Tekst",d:"Duygurlyk berýän şahsy AI ýoldaş.",l:"https://replika.com",u:"30M+"},
+  {n:"Jasper AI",c:"Tekst",d:"Söwda we mazmun döretmek üçin kärhana AI ýazuwçysy.",l:"https://jasper.ai",u:"5M+"},
+  {n:"Copy.ai",c:"Tekst",d:"Satyş we söwda tekstleri üçin yapay intellekt guraly.",l:"https://copy.ai",u:"10M+"},
+  {n:"Writesonic",c:"Tekst",d:"Blog, mahabat we SEO mazmunlary üçin AI ýazuw platformasy.",l:"https://writesonic.com",u:"7M+"},
+  {n:"Rytr",c:"Tekst",d:"Çalt we amatly bahaly AI mazmun döretmek guraly.",l:"https://rytr.me",u:"8M+"},
+  {n:"Wordtune",c:"Tekst",d:"Ýazgyny gaýtadan aýdýan we kämilleşdirýän AI redaktor.",l:"https://wordtune.com",u:"10M+"},
+
+  // Surat
+  {n:"DALL-E 3",c:"Surat",d:"OpenAI-nyň tekstden çynlakaý surat döredýän modeli.",l:"https://openai.com/dall-e-3",u:"100M+"},
+  {n:"Midjourney",c:"Surat",d:"Sungatçylyk we ýokary hilli AI surat döretmek platformasy.",l:"https://midjourney.com",u:"20M+"},
+  {n:"Stable Diffusion",c:"Surat",d:"Açyk çeşmeli tekstden surat döretmek modeli.",l:"https://stability.ai",u:"50M+"},
+  {n:"Adobe Firefly",c:"Surat",d:"Adobe-nyň döredijilikli programmalaryna birleşdirilen döredijilikli AI.",l:"https://firefly.adobe.com",u:"30M+"},
+  {n:"Canva AI",c:"Surat",d:"Canva-nyň dizaýn we surat döretmek AI gurallary.",l:"https://canva.com/ai",u:"170M+"},
+  {n:"Leonardo.Ai",c:"Surat",d:"Oýun we sungat mazmunlary üçin AI surat platformasy.",l:"https://leonardo.ai",u:"15M+"},
+  {n:"Ideogram",c:"Surat",d:"Tipografi we tekstli suratlar boýunça hünärmen AI.",l:"https://ideogram.ai",u:"8M+"},
+  {n:"Playground AI",c:"Surat",d:"Brauzer esasly surat döretmek we redaktirlemek guraly.",l:"https://playground.com",u:"6M+"},
+  {n:"Bing Image Creator",c:"Surat",d:"Microsoft Bing-e birleşdirilen DALL-E esasly surat dörediji.",l:"https://bing.com/create",u:"40M+"},
+  {n:"NightCafe",c:"Surat",d:"Jemgyýetçilik gönükdirilen AI sungat döretmek platformasy.",l:"https://nightcafe.studio",u:"5M+"},
+  {n:"DreamStudio",c:"Surat",d:"Stability AI-nyň resmi Stable Diffusion interfeýsi.",l:"https://dreamstudio.ai",u:"3M+"},
+  {n:"Runway ML",c:"Surat",d:"Wideo we surat döretmek üçin döredijilikli AI stuýdiosy.",l:"https://runwayml.com",u:"10M+"},
+  {n:"Pika Labs",c:"Surat",d:"Tekstden wideo döredýän döredijilikli AI platformasy.",l:"https://pika.art",u:"8M+"},
+  {n:"Kaiber",c:"Surat",d:"Aýdym wideolary we animasiýalar üçin AI dörediji.",l:"https://kaiber.ai",u:"4M+"},
+  {n:"Craiyon",c:"Surat",d:"Mugt we çalt AI surat döretmek guraly.",l:"https://craiyon.com",u:"15M+"},
+  {n:"Artbreeder",c:"Surat",d:"Suratlary çaprazlaýarak täze eserler döredýän platforma.",l:"https://artbreeder.com",u:"3M+"},
+  {n:"Lexica",c:"Surat",d:"AI sungat kespi we prompt gözleg enjamy.",l:"https://lexica.art",u:"6M+"},
+  {n:"BlueWillow",c:"Surat",d:"Discord arkaly mugt AI surat döretmek guraly.",l:"https://bluewillow.ai",u:"4M+"},
+  {n:"Seaart.ai",c:"Surat",d:"Anime we çynlakaý stilizasiýa AI sungat platformasy.",l:"https://seaart.ai",u:"10M+"},
+  {n:"Civitai",c:"Surat",d:"Stable Diffusion modellerini paýlaşýan jemgyýet.",l:"https://civitai.com",u:"12M+"},
+
+  // Ses
+  {n:"Suno AI",c:"Ses",d:"Tekstden doly aýdym döredýän yapay intellekt müzik platformasy.",l:"https://suno.ai",u:"20M+"},
+  {n:"Udio",c:"Ses",d:"Ýokary hilli AI müzik döretmek guraly.",l:"https://udio.com",u:"5M+"},
+  {n:"ElevenLabs",c:"Ses",d:"Çynlakaý seslendirmek we ses klonlamak platformasy.",l:"https://elevenlabs.io",u:"30M+"},
+  {n:"Murf AI",c:"Ses",d:"Hünärmen AI seslendirmek stuýdiosy.",l:"https://murf.ai",u:"5M+"},
+  {n:"Descript",c:"Ses",d:"Ses we wideo redaktirlemek üçin AI goldawly redaktor.",l:"https://descript.com",u:"10M+"},
+  {n:"Soundraw",c:"Ses",d:"Awtorlyk hukugsyz AI döredilen müzik kitaphanasy.",l:"https://soundraw.io",u:"2M+"},
+  {n:"Boomy",c:"Ses",d:"Sekuntlaryň içinde aýdym döredýän AI müzik guraly.",l:"https://boomy.com",u:"3M+"},
+  {n:"AIVA",c:"Ses",d:"Film we oýun müzigi döredýän yapay intellekt bestekçi.",l:"https://aiva.ai",u:"1M+"},
+  {n:"Loudly",c:"Ses",d:"Sosial mazmun üçin AI müzik döretmek platformasy.",l:"https://loudly.com",u:"2M+"},
+  {n:"Beatoven.ai",c:"Ses",d:"Awtorlyk hukugsyz fon müzigi döredýän AI.",l:"https://beatoven.ai",u:"800K+"},
+  {n:"Voicemod",c:"Ses",d:"Hakyky wagtda AI ses üýtgediji.",l:"https://voicemod.net",u:"40M+"},
+  {n:"Resemble AI",c:"Ses",d:"Hususy ses klonlamak we döretmek API-si.",l:"https://resemble.ai",u:"1M+"},
+  {n:"Play.ht",c:"Ses",d:"Tebiýy sesli AI tekstden gepleşme platformasy.",l:"https://play.ht",u:"3M+"},
+  {n:"Adobe Podcast",c:"Ses",d:"AI bilen podcast ses hillini gowulandyrýan gural.",l:"https://podcast.adobe.com",u:"5M+"},
+  {n:"Krisp AI",c:"Ses",d:"Maslahatlar üçin AI gürültini blokirleýän gural.",l:"https://krisp.ai",u:"10M+"},
+
+  // Kod
+  {n:"GitHub Copilot",c:"Kod",d:"GitHub-nyň AI jübüt programmirleme kömekçisi.",l:"https://github.com/features/copilot",u:"50M+"},
+  {n:"Cursor AI",c:"Kod",d:"AI öňdelikli häzirki zaman kod redaktor.",l:"https://cursor.com",u:"5M+"},
+  {n:"Tabnine",c:"Kod",d:"Gizlinlige gönükdirilen AI kod doldurmak guraly.",l:"https://tabnine.com",u:"1M+"},
+  {n:"Codeium",c:"Kod",d:"Mugt AI kod doldurmak we söhbet goşmaça programma.",l:"https://codeium.com",u:"1M+"},
+  {n:"Replit AI",c:"Kod",d:"Replit IDE-de işleýän AI kod kömekçisi.",l:"https://replit.com",u:"30M+"},
+  {n:"Amazon CodeWhisperer",c:"Kod",d:"AWS-nyň ösdürijiler üçin AI kod guraly.",l:"https://aws.amazon.com/codewhisperer",u:"2M+"},
+  {n:"Sourcegraph Cody",c:"Kod",d:"Kod bazasyny düşünýän AI kömekçisi.",l:"https://sourcegraph.com/cody",u:"500K+"},
+  {n:"JetBrains AI",c:"Kod",d:"JetBrains IDE-lerine birleşdirilen AI kömekçi.",l:"https://jetbrains.com/ai",u:"3M+"},
+  {n:"Blackbox AI",c:"Kod",d:"Kod gözlemek, döretmek we söhbet etmek üçin AI guraly.",l:"https://blackbox.ai",u:"10M+"},
+  {n:"Phind",c:"Kod",d:"Ösdürijiler üçin AI esasly gözleg enjamy.",l:"https://phind.com",u:"5M+"},
+  {n:"Codestral",c:"Kod",d:"Mistral-nyň kod gönükdirilen dil modeli.",l:"https://mistral.ai/news/codestral",u:"500K+"},
+  {n:"Continue.dev",c:"Kod",d:"Açyk çeşmeli AI kod kömekçisi goşmaça programma.",l:"https://continue.dev",u:"300K+"},
+  {n:"v0",c:"Kod",d:"Vercel-nyň tekstden React UI döredýän AI guraly.",l:"https://v0.dev",u:"3M+"},
+  {n:"Bolt.new",c:"Kod",d:"Brauzerde doly stack programmalar döredýän AI.",l:"https://bolt.new",u:"2M+"},
+  {n:"Lovable",c:"Kod",d:"Gepleşerek doly stack web programmalary döredýän AI.",l:"https://lovable.dev",u:"1M+"},
+
+  // Wideo
+  {n:"Kling AI",c:"Wideo",d:"Ýokary hilli AI wideo döretmek modeli.",l:"https://klingai.com",u:"5M+"},
+  {n:"HeyGen",c:"Wideo",d:"AI awatar bilen wideo döretmek platformasy.",l:"https://heygen.com",u:"10M+"},
+  {n:"Synthesia",c:"Wideo",d:"Kärhana AI wideo we awatar stuýdiosy.",l:"https://synthesia.io",u:"3M+"},
+  {n:"InVideo AI",c:"Wideo",d:"Tekstden doly wideo döredýän AI redaktor.",l:"https://invideo.io",u:"7M+"},
+  {n:"Luma Dream Machine",c:"Wideo",d:"Luma Labs-nyň tekstden wideo döretmek modeli.",l:"https://lumalabs.ai/dream-machine",u:"4M+"},
+  {n:"Sora",c:"Wideo",d:"OpenAI-nyň tekstden uzyn wideo döredýän modeli.",l:"https://openai.com/sora",u:"10M+"},
+  {n:"Veo",c:"Wideo",d:"Google DeepMind-nyň ýokary çözüwürlikli wideo modeli.",l:"https://deepmind.google/technologies/veo",u:"3M+"},
+  {n:"Stable Video Diffusion",c:"Wideo",d:"Stability AI-nyň açyk çeşmeli wideo modeli.",l:"https://stability.ai/stable-video",u:"1M+"},
+  {n:"Colossyan",c:"Wideo",d:"Okuw wideolary üçin AI awatar platformasy.",l:"https://colossyan.com",u:"500K+"},
+  {n:"D-ID",c:"Wideo",d:"Suratlardan gepleýän sanly adamlar döredýär.",l:"https://d-id.com",u:"5M+"},
+
+  // Barlag
+  {n:"Elicit",c:"Barlag",d:"Ylmy makalalaryň gysgaça mazmunyny çykaryan AI barlag kömekçisi.",l:"https://elicit.com",u:"2M+"},
+  {n:"Consensus AI",c:"Barlag",d:"Ylmy subutlara esaslanýan AI gözleg enjamy.",l:"https://consensus.app",u:"1M+"},
+  {n:"Semantic Scholar",c:"Barlag",d:"AI goldawly akademik makala gözleg platformasy.",l:"https://semanticscholar.org",u:"10M+"},
+  {n:"Research Rabbit",c:"Barlag",d:"Bagly makalalary kesbetmek üçin akyldar gural.",l:"https://researchrabbit.ai",u:"500K+"},
+  {n:"Scite.ai",c:"Barlag",d:"Sitata kontekstlerini analiz edýän AI barlag guraly.",l:"https://scite.ai",u:"800K+"},
+  {n:"Iris.ai",c:"Barlag",d:"Ylmy edebiýat kartalaşdyrma platformasy.",l:"https://iris.ai",u:"300K+"},
+  {n:"Explainpaper",c:"Barlag",d:"Akademik makalalary ýönekeý dilde düşündirýän AI.",l:"https://explainpaper.com",u:"400K+"},
+  {n:"SciSpace",c:"Barlag",d:"Giňişleýin AI goldawly barlag iş meýdany.",l:"https://scispace.com",u:"3M+"},
+  {n:"Undermind",c:"Barlag",d:"Çuň akademik gözleg üçin AI agent.",l:"https://undermind.ai",u:"100K+"},
+  {n:"Tavily",c:"Barlag",d:"AI agent-lar üçin hakyky wagtda gözleg API-si.",l:"https://tavily.com",u:"200K+"},
+
+  // Awtomatlaşdyrma
+  {n:"Zapier AI",c:"Awtomatlaşdyrma",d:"AI bilen programmalar arasy awtomatlaşdyrmany birleşdirýär.",l:"https://zapier.com/ai",u:"30M+"},
+  {n:"Make",c:"Awtomatlaşdyrma",d:"Görkeziji iş akymy awtomatlaşdyrma platformasy (Integromat).",l:"https://make.com",u:"10M+"},
+  {n:"n8n",c:"Awtomatlaşdyrma",d:"Açyk çeşmeli iş akymy awtomatlaşdyrma guraly.",l:"https://n8n.io",u:"3M+"},
+  {n:"AutoGPT",c:"Awtomatlaşdyrma",d:"Maksat gönükdirilen işleýän awtonom AI agent.",l:"https://agpt.co",u:"2M+"},
+  {n:"AgentGPT",c:"Awtomatlaşdyrma",d:"Brauzerde awtonom AI agent döretmek platformasy.",l:"https://agentgpt.reworkd.ai",u:"1M+"},
+  {n:"LangChain",c:"Awtomatlaşdyrma",d:"AI programmalary üçin açyk çeşmeli framework.",l:"https://langchain.com",u:"5M+"},
+  {n:"CrewAI",c:"Awtomatlaşdyrma",d:"Köp AI agent koordinasiýa framework-y.",l:"https://crewai.com",u:"500K+"},
+  {n:"Flowise",c:"Awtomatlaşdyrma",d:"Süýrekdi-syrmak bilen LLM programmalary gurmak guraly.",l:"https://flowiseai.com",u:"400K+"},
+  {n:"Dify",c:"Awtomatlaşdyrma",d:"Açyk çeşmeli LLM programma ösdürmek platformasy.",l:"https://dify.ai",u:"600K+"},
+  {n:"Relevance AI",c:"Awtomatlaşdyrma",d:"Iş üçin AI agent toparlary gurmak platformasy.",l:"https://relevanceai.com",u:"300K+"},
+  {n:"Bardeen.ai",c:"Awtomatlaşdyrma",d:"Brauzerde işleýän AI awtomatlaşdyrma agent-y.",l:"https://bardeen.ai",u:"500K+"},
+  {n:"Respell",c:"Awtomatlaşdyrma",d:"Kodsyz AI iş akymy dörediji.",l:"https://respell.ai",u:"100K+"},
+
+  // Maglumat
+  {n:"Tableau AI",c:"Maglumat",d:"Tableau-a birleşdirilen döredijilikli AI maglumat analizi.",l:"https://tableau.com",u:"5M+"},
+  {n:"Power BI Copilot",c:"Maglumat",d:"Microsoft Power BI içindeki AI kömekçi.",l:"https://powerbi.microsoft.com",u:"10M+"},
+  {n:"Julius AI",c:"Maglumat",d:"Tebiýy dilde maglumat analiz edýän AI guraly.",l:"https://julius.ai",u:"2M+"},
+  {n:"Akkio",c:"Maglumat",d:"Söwda toparlary üçin kodsyz AI platformasy.",l:"https://akkio.com",u:"300K+"},
+  {n:"Obviously AI",c:"Maglumat",d:"Kodsyz çaklama modeli döretmek guraly.",l:"https://obviously.ai",u:"200K+"},
+  {n:"MonkeyLearn",c:"Maglumat",d:"Tekst analizi üçin kodsyz AI platformasy.",l:"https://monkeylearn.com",u:"500K+"},
+  {n:"Polymer",c:"Maglumat",d:"Maglumatlary özara täsirli panelere öwürýän AI.",l:"https://polymersearch.com",u:"150K+"},
+  {n:"Rows AI",c:"Maglumat",d:"AI goldawly häzirki zaman elektron tablisa guraly.",l:"https://rows.com",u:"400K+"},
+
+  // Çykyş / Mazmun
+  {n:"Tome AI",c:"Çykyş",d:"AI bilen sekuntlaryň içinde çykyş döredýär.",l:"https://tome.app",u:"5M+"},
+  {n:"Gamma.app",c:"Çykyş",d:"AI goldawly häzirki zaman çykyş we resminama guraly.",l:"https://gamma.app",u:"10M+"},
+  {n:"Beautiful.ai",c:"Çykyş",d:"Dizaýn gönükdirilen AI çykyş dörediji.",l:"https://beautiful.ai",u:"2M+"},
+  {n:"Notion AI",c:"Çykyş",d:"Notion-a birleşdirilen AI ýazuw we gysgaça mazmun çykaryjy.",l:"https://notion.so/product/ai",u:"30M+"},
+  {n:"Otter.ai",c:"Çykyş",d:"Maslahat transkripsiýasy we gysgaça mazmuny üçin AI.",l:"https://otter.ai",u:"15M+"},
+  {n:"Fireflies.ai",c:"Çykyş",d:"Maslahatlary ýazga alýan we gysgaça mazmunyny çykaryan AI bloknot.",l:"https://fireflies.ai",u:"5M+"},
+  {n:"Loom AI",c:"Çykyş",d:"Wideo habarlar üçin AI gysgaça mazmun we at dörediji.",l:"https://loom.com",u:"25M+"}
+];
+
+AIs.forEach((a,i)=>a.id=i);
+
+const CATEGORY_ORDER = ["Ähli","Tekst","Surat","Ses","Kod","Wideo","Barlag","Awtomatlaşdyrma","Maglumat","Çykyş"];
+
+const grid = document.getElementById('grid');
+const catScroll = document.getElementById('catScroll');
+const search = document.getElementById('search');
+const totalCount = document.getElementById('totalCount');
+const catCount = document.getElementById('catCount');
+const footTotal = document.getElementById('footTotal');
+
+let activeCat = "Ähli";
+let query = "";
+
+const initials = (name)=>{
+  /* DÜZELTME: Türkmence harfleri koruyan regex */
+  const clean = name.replace(/[^A-Za-z0-9ÄäÇçĞğŇňÖöŞşÜüÝýŽž ]/g,'').trim();
+  const parts = clean.split(/\s+/);
+  if(parts.length===1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[1][0]).toUpperCase();
+};
+
+const animateNumber = (el,target,suffix="")=>{
+  const start = performance.now();
+  const dur = 1100;
+  const tick = (now)=>{
+    const p = Math.min(1,(now-start)/dur);
+    const eased = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*eased)+suffix;
+    if(p<1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+
+function buildCategories(){
+  catScroll.innerHTML = '';
+  CATEGORY_ORDER.forEach(cat=>{
+    const count = cat==="Ähli" ? AIs.length : AIs.filter(a=>a.c===cat).length;
+    if(cat!=="Ähli" && count===0) return;
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn'+(cat===activeCat?' active':'');
+    /* DÜZELTME: role="tab" yerine role="button" daha uygun */
+    btn.setAttribute('role','button');
+    btn.setAttribute('aria-pressed',cat===activeCat);
+    btn.innerHTML = `${cat} <span class="count">(${count})</span>`;
+    btn.addEventListener('click',()=>{
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b=>{
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      render();
+    });
+    catScroll.appendChild(btn);
+  });
+}
+
+let observer;
+function setupObserver(){
+  if(observer) observer.disconnect();
+  observer = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      if(entry.isIntersecting){
+        const idx = parseInt(entry.target.dataset.idx,10) || 0;
+        setTimeout(()=>entry.target.classList.add('visible'), Math.min(idx*45,600));
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.08, rootMargin:"0px 0px -40px 0px"});
+}
+
+function render(){
+  const q = query.trim().toLowerCase();
+  const filtered = AIs.filter(a=>{
+    const catOk = activeCat==="Ähli" || a.c===activeCat;
+    if(!catOk) return false;
+    if(!q) return true;
+    return a.n.toLowerCase().includes(q) || a.d.toLowerCase().includes(q) || a.c.toLowerCase().includes(q);
+  });
+
+  grid.innerHTML = '';
+  if(filtered.length===0){
+    grid.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <h3>Netije tapylmady</h3>
+        <p>Başga söz ýa-da kategoriýa synanyş.</p>
+      </div>`;
+    return;
+  }
+
+  setupObserver();
+  filtered.forEach((a,i)=>{
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.idx = i;
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">${initials(a.n)}</div>
+        <div class="card-titles">
+          <div class="card-name">${a.n}</div>
+          <span class="badge">${a.c}</span>
+        </div>
+      </div>
+      <p class="card-desc">${a.d}</p>
+      <div class="card-foot">
+        <span class="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          ${a.u} ulanyjy
+        </span>
+        <a class="visit" href="${a.l}" target="_blank" rel="noopener noreferrer" aria-label="${a.n} saýtyna giriş">
+          <span>Seret</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>`;
+    grid.appendChild(card);
+    observer.observe(card);
+  });
+}
+
+let searchTimer;
+search.addEventListener('input',(e)=>{
+  query = e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render,80);
+});
+
+const header = document.getElementById('header');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+},{passive:true});
+
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const openBtn = document.getElementById('openSidebar');
+const closeBtn = document.getElementById('closeSidebar');
+
+function openSidebar(){
+  sidebar.classList.add('open');
+  overlay.classList.add('show');
+  document.body.classList.add('locked');
+  openBtn.setAttribute('aria-expanded','true');
+}
+function closeSidebar(){
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+  document.body.classList.remove('locked');
+  openBtn.setAttribute('aria-expanded','false');
+}
+openBtn.addEventListener('click',openSidebar);
+closeBtn.addEventListener('click',closeSidebar);
+overlay.addEventListener('click',closeSidebar);
+document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeSidebar));
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape' && sidebar.classList.contains('open')) closeSidebar();
+});
+
+buildCategories();
+render();
+animateNumber(totalCount, AIs.length, "+");
+animateNumber(catCount, CATEGORY_ORDER.length-1);
+footTotal.textContent = AIs.length+"+";
+</script>
+</body>
+</html>
