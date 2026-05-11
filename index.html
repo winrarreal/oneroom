@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>OneRoom — 100+ Ähli AI Modeller</title>
-<meta name="description" content="Dünýä derejesinde tanalýan 100-den gowrak yapay intellekt modelini we guralyny bir ýerde kesbet." />
+<meta name="description" content="Dünýä derejesinde tanalýan 100-den gowrak yapay intellekt modelini we guralyny bir ýerde tapyň." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -555,6 +555,7 @@
     .nav{padding:14px 18px}
     .grid{grid-template-columns:1fr;gap:16px}
     .card{padding:22px}
+    body{background-attachment:scroll!important}
   }
   @media (min-width:769px) and (max-width:1024px){
     .grid{grid-template-columns:repeat(2,1fr)}
@@ -616,10 +617,10 @@
 
 <section class="hero">
   <div class="hero-badge"><span class="dot"></span> Yzygiderli täzelenýän kolleksiýa</div>
-  <h1 class="hero-title">Ähli AI Modeller<br><em>OneRoom</em></h1>
-  <p class="hero-sub">Söhbet, ýüz tanamak, ses, kodlama, wideo we başga-da köp zat — 100-den gowrak dünýä belli AI gurallaryny tapyp, deňeşdirip we baryp gör.</p>
+  <h1 class="hero-title">Ähli AI Modelleri<br><em>OneRoom</em></h1>
+  <p class="hero-sub">Söhbet, ýüz tanama, ses, kodlama, wideo we başga-da köp zatlar — 100-den gowrak dünýä belli AI gurallaryny tapyp, deňeşdirip we baryp gör.</p>
   <div class="hero-stats">
-    <div class="stat"><span class="stat-num" id="totalCount">0</span><span class="stat-label">AI Guraly</span></div>
+    <div class="stat"><span class="stat-num" id="totalCount">0</span><span class="stat-label">AI gural</span></div>
     <div class="stat"><span class="stat-num" id="catCount">0</span><span class="stat-label">Kategoriýa</span></div>
     <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Giriş</span></div>
   </div>
@@ -630,7 +631,7 @@
 </section>
 
 <div class="cat-bar" id="categories">
-  <div class="cat-scroll" id="catScroll" role="tablist"></div>
+  <div class="cat-scroll" id="catScroll"></div>
 </div>
 
 <main>
@@ -639,34 +640,34 @@
 
 <footer id="contact">
   <div class="foot-row">
-    <div>© 2026 OneRoom — Dörediji Tehnologiýa | AI Täzelikler <a href="https://www.instagram.com/winrar.real?igsh=MXd2NzRmaGFhNnFucQ==">@winrar.real</a>.</div>
-    <div class="pill"><span id="footTotal">0</span> AI guraly sanalýar</div>
+    <div>© 2026 OneRoom — Dörediji Tehnologiýa | AI Täzelikler <a href="https://www.instagram.com/winrar.real?igsh=MXd2NzRmaGFhNnFucQ==" target="_blank" rel="noopener noreferrer">@winrar.real</a>.</div>
+    <div class="pill"><span id="footTotal">0</span> AI gural sanalýar</div>
   </div>
 </footer>
 
 <script>
 const AIs = [
   // Tekst / Söhbetdeşlik
-  {n:"ChatGPT",c:"Tekst",d:"OpenAI-nyň dünýä derejesinde meşhur söhbetdeşlik yapay intellekti. Ýazmak, kodlamak, analiz we başgalar.",l:"https://chat.openai.com",u:"800M+"},
-  {n:"Claude",c:"Tekst",d:"Anthropic-nyň howpsuz we uzyn kontekstli yapay intellekt kömekçisi.",l:"https://claude.ai",u:"100M+"},
-  {n:"Gemini",c:"Tekst",d:"Google-nyň köp modal yapay intellekt modeli — tekst, surat we kod bilen işleýär.",l:"https://gemini.google.com",u:"400M+"},
-  {n:"Grok",c:"Tekst",d:"xAI tarapyndan işlenip düzülen, X platformasy bilen birleşdirilen AI söhbet guraly.",l:"https://grok.com",u:"50M+"},
-  {n:"Copilot",c:"Tekst",d:"Microsoft-nyň GPT esasly döredijilikli yapay intellekt kömekçisi.",l:"https://copilot.microsoft.com",u:"200M+"},
-  {n:"Llama",c:"Tekst",d:"Meta-nyň açyk çeşmeli uly dil modeli maşgalasy.",l:"https://llama.meta.com",u:"300M+"},
-  {n:"Mistral AI",c:"Tekst",d:"Ýewropa merkezli netijeli açyk çeşmeli dil modelleri.",l:"https://mistral.ai",u:"30M+"},
-  {n:"Perplexity AI",c:"Barlag",d:"Çeşme görkezýän AI esasly gözleg enjamy.",l:"https://perplexity.ai",u:"90M+"},
+  {n:"ChatGPT",c:"Tekst",d:"OpenAI-nyň dünýä derejesinde meşhur söhbetdeşlik AI. Ýazmak, kodlamak, analiz we başgalar.",l:"https://chatgpt.com",u:"800M+"},
+  {n:"Claude",c:"Tekst",d:"Anthropic-nyň howpsuz we uzyn kontekstli yapay intellekt kömekçisi.",l:"https://claude.ai",u:"10M+"},
+  {n:"Gemini",c:"Tekst",d:"Google-nyň köp modal yapay intellekt modeli — tekst, surat we kod bilen işleýär.",l:"https://gemini.google.com",u:"100M+"},
+  {n:"Grok",c:"Tekst",d:"xAI tarapyndan işlenip düzülen, X platformasy bilen birleşdirilen AI söhbet guraly.",l:"https://grok.com",u:"5M+"},
+  {n:"Copilot",c:"Tekst",d:"Microsoft-nyň GPT esasly döredijilikli yapay intellekt kömekçisi.",l:"https://copilot.microsoft.com",u:"10M+"},
+  {n:"Llama",c:"Tekst",d:"Meta-nyň açyk çeşmeli uly dil modeli maşgalasy.",l:"https://llama.meta.com",u:"—"},
+  {n:"Mistral AI",c:"Tekst",d:"Ýewropa merkezli netijeli açyk çeşmeli dil modelleri.",l:"https://mistral.ai",u:"3M+"},
+  {n:"Perplexity AI",c:"Barlag",d:"Çeşme görkezýän AI esasly gözleg enjamy.",l:"https://perplexity.ai",u:"15M+"},
   {n:"You.com",c:"Tekst",d:"Şahsylaşdyrylan AI gözleg we söhbet kömekçisi.",l:"https://you.com",u:"15M+"},
   {n:"Pi",c:"Tekst",d:"Inflection AI-nyň empatik we tebiýy söhbetdeşlige gönükdirilen kömekçisi.",l:"https://pi.ai",u:"10M+"},
-  {n:"Character.AI",c:"Tekst",d:"Kärakterler bilen rol oýnamaga gönükdirilen söhbet platformasy.",l:"https://character.ai",u:"200M+"},
-  {n:"DeepSeek",c:"Tekst",d:"Ýokary öndürijilikli açyk çeşmeli pikir ýörediji model.",l:"https://deepseek.com",u:"80M+"},
-  {n:"Qwen",c:"Tekst",d:"Alibaba-nyň köp dilli we köp modal LLM maşgalasy.",l:"https://qwen.ai",u:"40M+"},
-  {n:"Kimi",c:"Tekst",d:"Moonshot AI-nyň uzyn kontekstli söhbet kömekçisi.",l:"https://kimi.moonshot.cn",u:"30M+"},
+  {n:"Character.AI",c:"Tekst",d:"Kärakterler bilen rol oýnamaga gönükdirilen söhbet platformasy.",l:"https://character.ai",u:"20M+"},
+  {n:"DeepSeek",c:"Tekst",d:"Ýokary öndürijilikli açyk çeşmeli pikir ýörediji model.",l:"https://deepseek.com",u:"20M+"},
+  {n:"Qwen",c:"Tekst",d:"Alibaba-nyň köp dilli we köp modal LLM maşgalasy.",l:"https://qwen.ai",u:"5M+"},
+  {n:"Kimi",c:"Tekst",d:"Moonshot AI-nyň uzyn kontekstli söhbet kömekçisi.",l:"https://kimi.moonshot.cn",u:"3M+"},
   {n:"HuggingChat",c:"Tekst",d:"Hugging Face-nyň açyk çeşmeli modeller bilen işleýän söhbet interfeýsi.",l:"https://huggingface.co/chat",u:"5M+"},
   {n:"Cohere",c:"Tekst",d:"Kärhana gönükdirilen dil modeli we API platformasy.",l:"https://cohere.com",u:"3M+"},
   {n:"AI21 Studio",c:"Tekst",d:"Jurassic we Jamba dil modelleri üçin ösdüriji platformasy.",l:"https://ai21.com",u:"2M+"},
   {n:"Poe",c:"Tekst",d:"Quora-nyň köp AI modeline giriş platformasy.",l:"https://poe.com",u:"40M+"},
-  {n:"NovelAI",c:"Tekst",d:"Döredijilikli ýazuwçylyga gönükdirilen AI hekaýa kömekçisi.",l:"https://novelai.net",u:"3M+"},
-  {n:"Replika",c:"Tekst",d:"Duygurlyk berýän şahsy AI ýoldaş.",l:"https://replika.com",u:"30M+"},
+  {n:"NovelAI",c:"Tekst",d:"Döredijilik ýazuwçylygyna gönükdirilen AI hekaýa kömekçisi.",l:"https://novelai.net",u:"3M+"},
+  {n:"Replika",c:"Tekst",d:"Duýgurlyk berýän şahsy AI ýoldaş.",l:"https://replika.com",u:"30M+"},
   {n:"Jasper AI",c:"Tekst",d:"Söwda we mazmun döretmek üçin kärhana AI ýazuwçysy.",l:"https://jasper.ai",u:"5M+"},
   {n:"Copy.ai",c:"Tekst",d:"Satyş we söwda tekstleri üçin yapay intellekt guraly.",l:"https://copy.ai",u:"10M+"},
   {n:"Writesonic",c:"Tekst",d:"Blog, mahabat we SEO mazmunlary üçin AI ýazuw platformasy.",l:"https://writesonic.com",u:"7M+"},
@@ -678,7 +679,7 @@ const AIs = [
   {n:"Midjourney",c:"Surat",d:"Sungatçylyk we ýokary hilli AI surat döretmek platformasy.",l:"https://midjourney.com",u:"20M+"},
   {n:"Stable Diffusion",c:"Surat",d:"Açyk çeşmeli tekstden surat döretmek modeli.",l:"https://stability.ai",u:"50M+"},
   {n:"Adobe Firefly",c:"Surat",d:"Adobe-nyň döredijilikli programmalaryna birleşdirilen döredijilikli AI.",l:"https://firefly.adobe.com",u:"30M+"},
-  {n:"Canva AI",c:"Surat",d:"Canva-nyň dizaýn we surat döretmek AI gurallary.",l:"https://canva.com/ai",u:"170M+"},
+  {n:"Canva AI",c:"Surat",d:"Canva-nyň dizaýn we surat döretmek AI gurallary.",l:"https://canva.com/ai",u:"10M+"},
   {n:"Leonardo.Ai",c:"Surat",d:"Oýun we sungat mazmunlary üçin AI surat platformasy.",l:"https://leonardo.ai",u:"15M+"},
   {n:"Ideogram",c:"Surat",d:"Tipografi we tekstli suratlar boýunça hünärmen AI.",l:"https://ideogram.ai",u:"8M+"},
   {n:"Playground AI",c:"Surat",d:"Brauzer esasly surat döretmek we redaktirlemek guraly.",l:"https://playground.com",u:"6M+"},
@@ -706,18 +707,18 @@ const AIs = [
   {n:"AIVA",c:"Ses",d:"Film we oýun müzigi döredýän yapay intellekt bestekçi.",l:"https://aiva.ai",u:"1M+"},
   {n:"Loudly",c:"Ses",d:"Sosial mazmun üçin AI müzik döretmek platformasy.",l:"https://loudly.com",u:"2M+"},
   {n:"Beatoven.ai",c:"Ses",d:"Awtorlyk hukugsyz fon müzigi döredýän AI.",l:"https://beatoven.ai",u:"800K+"},
-  {n:"Voicemod",c:"Ses",d:"Hakyky wagtda AI ses üýtgediji.",l:"https://voicemod.net",u:"40M+"},
+  {n:"Voicemod",c:"Ses",d:"Hakyky wagtda AI ses üýtgediji.",l:"https://voicemod.net",u:"10M+"},
   {n:"Resemble AI",c:"Ses",d:"Hususy ses klonlamak we döretmek API-si.",l:"https://resemble.ai",u:"1M+"},
   {n:"Play.ht",c:"Ses",d:"Tebiýy sesli AI tekstden gepleşme platformasy.",l:"https://play.ht",u:"3M+"},
   {n:"Adobe Podcast",c:"Ses",d:"AI bilen podcast ses hillini gowulandyrýan gural.",l:"https://podcast.adobe.com",u:"5M+"},
   {n:"Krisp AI",c:"Ses",d:"Maslahatlar üçin AI gürültini blokirleýän gural.",l:"https://krisp.ai",u:"10M+"},
 
   // Kod
-  {n:"GitHub Copilot",c:"Kod",d:"GitHub-nyň AI jübüt programmirleme kömekçisi.",l:"https://github.com/features/copilot",u:"50M+"},
+  {n:"GitHub Copilot",c:"Kod",d:"GitHub-nyň AI jübüt programmirleme kömekçisi.",l:"https://github.com/features/copilot",u:"1M+"},
   {n:"Cursor AI",c:"Kod",d:"AI öňdelikli häzirki zaman kod redaktor.",l:"https://cursor.com",u:"5M+"},
   {n:"Tabnine",c:"Kod",d:"Gizlinlige gönükdirilen AI kod doldurmak guraly.",l:"https://tabnine.com",u:"1M+"},
   {n:"Codeium",c:"Kod",d:"Mugt AI kod doldurmak we söhbet goşmaça programma.",l:"https://codeium.com",u:"1M+"},
-  {n:"Replit AI",c:"Kod",d:"Replit IDE-de işleýän AI kod kömekçisi.",l:"https://replit.com",u:"30M+"},
+  {n:"Replit AI",c:"Kod",d:"Replit IDE-de işleýän AI kod kömekçisi.",l:"https://replit.com",u:"3M+"},
   {n:"Amazon CodeWhisperer",c:"Kod",d:"AWS-nyň ösdürijiler üçin AI kod guraly.",l:"https://aws.amazon.com/codewhisperer",u:"2M+"},
   {n:"Sourcegraph Cody",c:"Kod",d:"Kod bazasyny düşünýän AI kömekçisi.",l:"https://sourcegraph.com/cody",u:"500K+"},
   {n:"JetBrains AI",c:"Kod",d:"JetBrains IDE-lerine birleşdirilen AI kömekçi.",l:"https://jetbrains.com/ai",u:"3M+"},
@@ -731,7 +732,7 @@ const AIs = [
 
   // Wideo
   {n:"Kling AI",c:"Wideo",d:"Ýokary hilli AI wideo döretmek modeli.",l:"https://klingai.com",u:"5M+"},
-  {n:"HeyGen",c:"Wideo",d:"AI awatar bilen wideo döretmek platformasy.",l:"https://heygen.com",u:"10M+"},
+  {n:"HeyGen",c:"Wideo",d:"AI awatar bilen wideo döretmek platformasy.",l:"https://heygen.com",u:"3M+"},
   {n:"Synthesia",c:"Wideo",d:"Kärhana AI wideo we awatar stuýdiosy.",l:"https://synthesia.io",u:"3M+"},
   {n:"InVideo AI",c:"Wideo",d:"Tekstden doly wideo döredýän AI redaktor.",l:"https://invideo.io",u:"7M+"},
   {n:"Luma Dream Machine",c:"Wideo",d:"Luma Labs-nyň tekstden wideo döretmek modeli.",l:"https://lumalabs.ai/dream-machine",u:"4M+"},
@@ -742,10 +743,10 @@ const AIs = [
   {n:"D-ID",c:"Wideo",d:"Suratlardan gepleýän sanly adamlar döredýär.",l:"https://d-id.com",u:"5M+"},
 
   // Barlag
-  {n:"Elicit",c:"Barlag",d:"Ylmy makalalaryň gysgaça mazmunyny çykaryan AI barlag kömekçisi.",l:"https://elicit.com",u:"2M+"},
+  {n:"Elicit",c:"Barlag",d:"Ylmy makalalaryň gysgaça mazmunyny çykarýan AI barlag kömekçisi.",l:"https://elicit.com",u:"2M+"},
   {n:"Consensus AI",c:"Barlag",d:"Ylmy subutlara esaslanýan AI gözleg enjamy.",l:"https://consensus.app",u:"1M+"},
-  {n:"Semantic Scholar",c:"Barlag",d:"AI goldawly akademik makala gözleg platformasy.",l:"https://semanticscholar.org",u:"10M+"},
-  {n:"Research Rabbit",c:"Barlag",d:"Bagly makalalary kesbetmek üçin akyldar gural.",l:"https://researchrabbit.ai",u:"500K+"},
+  {n:"Semantic Scholar",c:"Barlag",d:"AI goldawly akademik makala gözleg platformasy.",l:"https://semanticscholar.org",u:"5M+"},
+  {n:"Research Rabbit",c:"Barlag",d:"Bagly makalalary tapmak üçin akyldar gural.",l:"https://researchrabbit.ai",u:"500K+"},
   {n:"Scite.ai",c:"Barlag",d:"Sitata kontekstlerini analiz edýän AI barlag guraly.",l:"https://scite.ai",u:"800K+"},
   {n:"Iris.ai",c:"Barlag",d:"Ylmy edebiýat kartalaşdyrma platformasy.",l:"https://iris.ai",u:"300K+"},
   {n:"Explainpaper",c:"Barlag",d:"Akademik makalalary ýönekeý dilde düşündirýän AI.",l:"https://explainpaper.com",u:"400K+"},
@@ -754,12 +755,12 @@ const AIs = [
   {n:"Tavily",c:"Barlag",d:"AI agent-lar üçin hakyky wagtda gözleg API-si.",l:"https://tavily.com",u:"200K+"},
 
   // Awtomatlaşdyrma
-  {n:"Zapier AI",c:"Awtomatlaşdyrma",d:"AI bilen programmalar arasy awtomatlaşdyrmany birleşdirýär.",l:"https://zapier.com/ai",u:"30M+"},
-  {n:"Make",c:"Awtomatlaşdyrma",d:"Görkeziji iş akymy awtomatlaşdyrma platformasy (Integromat).",l:"https://make.com",u:"10M+"},
+  {n:"Zapier AI",c:"Awtomatlaşdyrma",d:"AI bilen programmalar arasy awtomatlaşdyrmany birleşdirýär.",l:"https://zapier.com/ai",u:"5M+"},
+  {n:"Make",c:"Awtomatlaşdyrma",d:"Görkeziji iş akymy awtomatlaşdyrma platformasy (Integromat).",l:"https://make.com",u:"2M+"},
   {n:"n8n",c:"Awtomatlaşdyrma",d:"Açyk çeşmeli iş akymy awtomatlaşdyrma guraly.",l:"https://n8n.io",u:"3M+"},
   {n:"AutoGPT",c:"Awtomatlaşdyrma",d:"Maksat gönükdirilen işleýän awtonom AI agent.",l:"https://agpt.co",u:"2M+"},
   {n:"AgentGPT",c:"Awtomatlaşdyrma",d:"Brauzerde awtonom AI agent döretmek platformasy.",l:"https://agentgpt.reworkd.ai",u:"1M+"},
-  {n:"LangChain",c:"Awtomatlaşdyrma",d:"AI programmalary üçin açyk çeşmeli framework.",l:"https://langchain.com",u:"5M+"},
+  {n:"LangChain",c:"Awtomatlaşdyrma",d:"AI programmalary üçin açyk çeşmeli framework.",l:"https://langchain.com",u:"500K+"},
   {n:"CrewAI",c:"Awtomatlaşdyrma",d:"Köp AI agent koordinasiýa framework-y.",l:"https://crewai.com",u:"500K+"},
   {n:"Flowise",c:"Awtomatlaşdyrma",d:"Süýrekdi-syrmak bilen LLM programmalary gurmak guraly.",l:"https://flowiseai.com",u:"400K+"},
   {n:"Dify",c:"Awtomatlaşdyrma",d:"Açyk çeşmeli LLM programma ösdürmek platformasy.",l:"https://dify.ai",u:"600K+"},
@@ -781,10 +782,10 @@ const AIs = [
   {n:"Tome AI",c:"Çykyş",d:"AI bilen sekuntlaryň içinde çykyş döredýär.",l:"https://tome.app",u:"5M+"},
   {n:"Gamma.app",c:"Çykyş",d:"AI goldawly häzirki zaman çykyş we resminama guraly.",l:"https://gamma.app",u:"10M+"},
   {n:"Beautiful.ai",c:"Çykyş",d:"Dizaýn gönükdirilen AI çykyş dörediji.",l:"https://beautiful.ai",u:"2M+"},
-  {n:"Notion AI",c:"Çykyş",d:"Notion-a birleşdirilen AI ýazuw we gysgaça mazmun çykaryjy.",l:"https://notion.so/product/ai",u:"30M+"},
-  {n:"Otter.ai",c:"Çykyş",d:"Maslahat transkripsiýasy we gysgaça mazmuny üçin AI.",l:"https://otter.ai",u:"15M+"},
-  {n:"Fireflies.ai",c:"Çykyş",d:"Maslahatlary ýazga alýan we gysgaça mazmunyny çykaryan AI bloknot.",l:"https://fireflies.ai",u:"5M+"},
-  {n:"Loom AI",c:"Çykyş",d:"Wideo habarlar üçin AI gysgaça mazmun we at dörediji.",l:"https://loom.com",u:"25M+"}
+  {n:"Notion AI",c:"Çykyş",d:"Notion-a birleşdirilen AI ýazuw we gysgaça mazmun çykaryjy.",l:"https://notion.so/product/ai",u:"5M+"},
+  {n:"Otter.ai",c:"Çykyş",d:"Maslahat transkripsiýasy we gysgaça mazmuny üçin AI.",l:"https://otter.ai",u:"5M+"},
+  {n:"Fireflies.ai",c:"Çykyş",d:"Maslahatlary ýazga alýan we gysgaça mazmunyny çykarýan AI bloknot.",l:"https://fireflies.ai",u:"5M+"},
+  {n:"Loom AI",c:"Çykyş",d:"Wideo habarlar üçin AI gysgaça mazmun we at dörediji.",l:"https://loom.com",u:"5M+"}
 ];
 
 AIs.forEach((a,i)=>a.id=i);
@@ -802,7 +803,7 @@ let activeCat = "Ähli";
 let query = "";
 
 const initials = (name)=>{
-  /* DÜZELTME: Türkmence harfleri koruyan regex */
+  /* Keep Turkmen-specific characters when generating initials */
   const clean = name.replace(/[^A-Za-z0-9ÄäÇçĞğŇňÖöŞşÜüÝýŽž ]/g,'').trim();
   const parts = clean.split(/\s+/);
   if(parts.length===1) return parts[0].slice(0,2).toUpperCase();
@@ -828,9 +829,7 @@ function buildCategories(){
     if(cat!=="Ähli" && count===0) return;
     const btn = document.createElement('button');
     btn.className = 'cat-btn'+(cat===activeCat?' active':'');
-    /* DÜZELTME: role="tab" yerine role="button" daha uygun */
-    btn.setAttribute('role','button');
-    btn.setAttribute('aria-pressed',cat===activeCat);
+        btn.setAttribute('aria-pressed',cat===activeCat);
     btn.innerHTML = `${cat} <span class="count">(${count})</span>`;
     btn.addEventListener('click',()=>{
       activeCat = cat;
@@ -877,7 +876,7 @@ function render(){
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
         <h3>Netije tapylmady</h3>
-        <p>Başga söz ýa-da kategoriýa synanyş.</p>
+        <p>Başga söz ýa-da kategoriýa synanyşyň.</p>
       </div>`;
     return;
   }
